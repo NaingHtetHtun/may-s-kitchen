@@ -1,8 +1,7 @@
-
-import { GoogleGenAI, Type, Modality } from "@google/genai";
-import { Recipe, DietaryPreference } from "../types";
-import { buildMyanmarRecipePrompt } from "../lib/prompt-builder";
-import { getGeminiApiKey, isImageGenerationDisabled } from "../lib/env";
+import { GoogleGenAI, Type, Modality } from '@google/genai';
+import { Recipe, DietaryPreference } from '../types';
+import { buildMyanmarRecipePrompt } from '../lib/prompt-builder';
+import { getGeminiApiKey, isImageGenerationDisabled } from '../lib/env';
 
 export const generateRecipe = async (ingredients: string[], dietary: string): Promise<Recipe> => {
   const ai = new GoogleGenAI({ apiKey: getGeminiApiKey() });
@@ -13,7 +12,7 @@ export const generateRecipe = async (ingredients: string[], dietary: string): Pr
     model: 'gemini-3-flash-preview',
     contents: prompt,
     config: {
-      responseMimeType: "application/json",
+      responseMimeType: 'application/json',
       responseSchema: {
         type: Type.OBJECT,
         properties: {
@@ -33,11 +32,22 @@ export const generateRecipe = async (ingredients: string[], dietary: string): Pr
               carbs: { type: Type.STRING },
               fat: { type: Type.STRING },
             },
-            required: ["calories", "protein", "carbs", "fat"],
+            required: ['calories', 'protein', 'carbs', 'fat'],
           },
           maysTip: { type: Type.STRING },
         },
-        required: ["title", "description", "ingredients", "instructions", "prepTime", "cookTime", "servings", "difficulty", "nutrition", "maysTip"],
+        required: [
+          'title',
+          'description',
+          'ingredients',
+          'instructions',
+          'prepTime',
+          'cookTime',
+          'servings',
+          'difficulty',
+          'nutrition',
+          'maysTip',
+        ],
       },
     },
   });
@@ -57,7 +67,9 @@ export const generateRecipeImage = async (recipeTitle: string): Promise<string> 
       model: 'gemini-2.5-flash-image',
       contents: {
         parts: [
-          { text: `A high-resolution, professional food photography shot of ${recipeTitle}. Beautiful lighting, strawberry-red accents in the background, elegant presentation.` }
+          {
+            text: `A high-resolution, professional food photography shot of ${recipeTitle}. Beautiful lighting, strawberry-red accents in the background, elegant presentation.`,
+          },
         ],
       },
     });
@@ -69,8 +81,8 @@ export const generateRecipeImage = async (recipeTitle: string): Promise<string> 
       }
     }
   } catch (err: unknown) {
-    const error = err instanceof Error ? err : new Error("Unknown error");
-    if (error.message.includes("RESOURCE_EXHAUSTED") || error.message.includes("Quota")) {
+    const error = err instanceof Error ? err : new Error('Unknown error');
+    if (error.message.includes('RESOURCE_EXHAUSTED') || error.message.includes('Quota')) {
       return 'https://picsum.photos/800/600';
     }
   }
@@ -109,7 +121,7 @@ async function decodeAudioData(
 export const speakText = async (text: string): Promise<void> => {
   const ai = new GoogleGenAI({ apiKey: getGeminiApiKey() });
   const response = await ai.models.generateContent({
-    model: "gemini-2.5-flash-preview-tts",
+    model: 'gemini-2.5-flash-preview-tts',
     contents: [{ parts: [{ text: `May says cheerfully: ${text}` }] }],
     config: {
       responseModalities: [Modality.AUDIO],
@@ -126,19 +138,13 @@ export const speakText = async (text: string): Promise<void> => {
 
   type WindowWithWebkitAudioContext = Window & { webkitAudioContext?: typeof AudioContext };
   const AudioContextCtor =
-    window.AudioContext ||
-    (window as WindowWithWebkitAudioContext).webkitAudioContext;
+    window.AudioContext || (window as WindowWithWebkitAudioContext).webkitAudioContext;
 
   if (!AudioContextCtor) return;
 
   const audioCtx = new AudioContextCtor({ sampleRate: 24000 });
-  
-  const audioBuffer = await decodeAudioData(
-    decodeBase64(base64Audio),
-    audioCtx,
-    24000,
-    1,
-  );
+
+  const audioBuffer = await decodeAudioData(decodeBase64(base64Audio), audioCtx, 24000, 1);
 
   const source = audioCtx.createBufferSource();
   source.buffer = audioBuffer;

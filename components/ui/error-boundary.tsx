@@ -1,4 +1,3 @@
-
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import { RotateCcw, AlertTriangle } from 'lucide-react';
 
@@ -12,7 +11,7 @@ interface State {
 
 export class ErrorBoundary extends Component<Props, State> {
   public state: State = {
-    hasError: false
+    hasError: false,
   };
 
   public static getDerivedStateFromError(_: Error): State {
@@ -27,12 +26,14 @@ export class ErrorBoundary extends Component<Props, State> {
     if (this.state.hasError) {
       return (
         <div className="min-h-[400px] flex items-center justify-center p-8">
-          <div className="max-w-md w-full text-center bg-white dark:bg-gray-900 p-10 rounded-[2.5rem] shadow-2xl border border-red-50 dark:border-red-900/20">
+          <div className="max-w-md w-full text-center bg-white dark:bg-gray-900 p-10 rounded-[2.5rem] shadow-2xl border border-slate-200 dark:border-red-900/20">
             <div className="w-20 h-20 bg-red-50 dark:bg-red-900/20 rounded-full flex items-center justify-center mx-auto mb-6">
               <AlertTriangle className="w-10 h-10 text-[#d32f2f]" />
             </div>
-            <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-4">Oops! May spilled the spices 😅</h2>
-            <p className="text-gray-500 dark:text-gray-400 mb-8">
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
+              Oops! May spilled the spices 😅
+            </h2>
+            <p className="text-slate-600 dark:text-gray-400 mb-8">
               Something unexpected happened in the kitchen. Let's try resetting the stove.
             </p>
             <button

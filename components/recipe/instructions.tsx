@@ -1,4 +1,3 @@
-
 import React from 'react';
 
 interface InstructionsProps {
@@ -8,7 +7,7 @@ interface InstructionsProps {
 export const Instructions: React.FC<InstructionsProps> = ({ instructions }) => {
   return (
     <div className="space-y-8">
-      <h3 className="text-xl font-black text-gray-800 dark:text-white flex items-center gap-3">
+      <h3 className="text-xl font-black text-slate-900 dark:text-white flex items-center gap-3">
         <div className="w-2 h-8 bg-gradient-to-b from-[#e53935] to-[#d32f2f] rounded-full" />
         ချက်ပြုတ်နည်း (Instructions)
       </h3>
@@ -23,12 +22,12 @@ export const Instructions: React.FC<InstructionsProps> = ({ instructions }) => {
             </div>
             <div className="pt-1.5 pb-4">
               <div className="flex items-center gap-2 mb-2">
-                 <span className="text-lg">{idx % 2 === 0 ? '🔥' : '💡'}</span>
-                 <span className="text-xs font-bold text-gray-400 uppercase tracking-widest">Step {idx + 1}</span>
+                <span className="text-lg">{idx % 2 === 0 ? '🔥' : '💡'}</span>
+                <span className="text-xs font-bold text-gray-400 uppercase tracking-widest">
+                  Step {idx + 1}
+                </span>
               </div>
-              <p className="text-gray-600 dark:text-gray-300 text-lg leading-relaxed">
-                {step}
-              </p>
+              <p className="text-slate-600 dark:text-gray-300 text-lg leading-relaxed">{step}</p>
             </div>
           </div>
         ))}

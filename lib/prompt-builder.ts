@@ -1,4 +1,4 @@
-import { DietaryPreference } from "../types";
+import { DietaryPreference } from '../types';
 
 /**
  * Builds a structured prompt specifically for Chef May to respond in Myanmar (Burmese).
@@ -9,20 +9,18 @@ import { DietaryPreference } from "../types";
  * - Error handling for empty input
  */
 export const buildMyanmarRecipePrompt = (
-	ingredients: string[],
-	dietary: DietaryPreference = DietaryPreference.NONE,
+  ingredients: string[],
+  dietary: DietaryPreference = DietaryPreference.NONE,
 ): string => {
-	// Error handling for empty ingredients
-	if (!ingredients || ingredients.length === 0) {
-		throw new Error(
-			"Chef May needs at least one ingredient to start the culinary magic! 🍓",
-		);
-	}
+  // Error handling for empty ingredients
+  if (!ingredients || ingredients.length === 0) {
+    throw new Error('Chef May needs at least one ingredient to start the culinary magic! 🍓');
+  }
 
-	const ingredientList = ingredients.join(", ");
+  const ingredientList = ingredients.join(', ');
 
-	// Strict Myanmar-first instruction set with Emoji markers
-	return `မြန်မာဘာသာဖြင့် ဖြေပါ။ ချက်ပြုတ်နည်းကို အောက်ပါဖော်မတ်ဖြင့် ပြင်ဆင်ပါ:
+  // Strict Myanmar-first instruction set with Emoji markers
+  return `မြန်မာဘာသာဖြင့် ဖြေပါ။ ချက်ပြုတ်နည်းကို အောက်ပါဖော်မတ်ဖြင့် ပြင်ဆင်ပါ:
 
 May's Kitchen မှ စားဖိုမှူး May အနေဖြင့် အောက်ပါပါဝင်ပစ္စည်းများကို အသုံးပြု၍ မြန်မာဟင်းလျာ သို့မဟုတ် မြန်မာ-fusion ဟင်းချက်နည်းအသစ်တစ်ခု ဖန်တီးပေးပါ။
 

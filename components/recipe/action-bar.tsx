@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Copy, Share2, Heart, Check } from 'lucide-react';
 import { useToast } from '../../hooks/use-toast';
@@ -22,23 +21,23 @@ export const ActionBar: React.FC<ActionBarProps> = ({ recipeTitle, onSave, isSav
   };
 
   const actions = [
-    { 
-      icon: copied ? Check : Copy, 
-      label: 'Copy Link', 
-      onClick: handleCopy, 
-      color: 'text-[#d32f2f] dark:text-[#ff8a80]' 
+    {
+      icon: copied ? Check : Copy,
+      label: 'Copy Link',
+      onClick: handleCopy,
+      color: 'text-[#d32f2f] dark:text-[#ff8a80]',
     },
-    { 
-      icon: Share2, 
-      label: 'Share', 
-      onClick: () => {}, 
-      color: 'text-[#e53935] dark:text-[#ff5252]' 
+    {
+      icon: Share2,
+      label: 'Share',
+      onClick: () => {},
+      color: 'text-[#e53935] dark:text-[#ff5252]',
     },
-    { 
-      icon: Heart, 
-      label: isSaved ? 'Saved' : 'Save', 
-      onClick: onSave, 
-      color: isSaved ? 'text-[#d32f2f] fill-[#d32f2f]' : 'text-[#ffcdd2] dark:text-[#4a0e0e]' 
+    {
+      icon: Heart,
+      label: isSaved ? 'Saved' : 'Save',
+      onClick: onSave,
+      color: isSaved ? 'text-[#d32f2f] fill-[#d32f2f]' : 'text-red-300 dark:text-[#4a0e0e]',
     },
   ];
 
@@ -49,8 +48,8 @@ export const ActionBar: React.FC<ActionBarProps> = ({ recipeTitle, onSave, isSav
           key={i}
           onClick={action.onClick}
           className={cn(
-            "group relative p-3 rounded-2xl bg-white dark:bg-[#2d0a0a] hover:bg-[#fff5f5] dark:hover:bg-[#4a0e0e] transition-all border border-[#ffcdd2] dark:border-[#4a0e0e] shadow-sm",
-            action.color
+            'group relative p-3 rounded-2xl bg-white dark:bg-[#2d0a0a] hover:bg-slate-50 dark:hover:bg-[#4a0e0e] transition-all border border-[#ffcdd2] dark:border-[#4a0e0e] shadow-sm',
+            action.color,
           )}
           title={action.label}
         >

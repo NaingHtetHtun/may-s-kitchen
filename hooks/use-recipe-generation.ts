@@ -1,4 +1,3 @@
-
 import { useMutation } from '@tanstack/react-query';
 import { fetchRecipe } from '../lib/gemini-api';
 import { generateRecipeImage } from '../services/ai';
@@ -19,11 +18,11 @@ export const useRecipeGeneration = () => {
       }
 
       const imageUrl = await generateRecipeImage(recipeResult.data.title);
-      
+
       return {
         recipe: recipeResult.data,
         imageUrl,
-        ingredients
+        ingredients,
       };
     },
     onSuccess: (data) => {
@@ -35,14 +34,14 @@ export const useRecipeGeneration = () => {
           ingredients: data.ingredients,
           recipe: {
             ...data.recipe,
-            sections: [{ name: "Instructions", content: data.recipe.instructions.join('\n') }]
+            sections: [{ name: 'Instructions', content: data.recipe.instructions.join('\n') }],
           },
-          imageUrl: data.imageUrl
-        }
+          imageUrl: data.imageUrl,
+        },
       });
     },
     onError: (error: Error) => {
       apiError(error.message);
-    }
+    },
   });
 };

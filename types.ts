@@ -1,4 +1,3 @@
-
 export interface Recipe {
   title: string;
   description: string;
@@ -30,5 +29,5 @@ export enum DietaryPreference {
   GLUTEN_FREE = 'Gluten-Free',
   KETO = 'Keto',
   PALEO = 'Paleo',
-  NONE = 'None'
+  NONE = 'None',
 }

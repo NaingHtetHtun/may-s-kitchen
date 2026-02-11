@@ -1,4 +1,3 @@
-
 export interface IngredientInput {
   id: string;
   name: string;

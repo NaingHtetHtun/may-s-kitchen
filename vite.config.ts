@@ -1,4 +1,3 @@
-
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
@@ -21,7 +20,7 @@ export default defineConfig({
       '@tanstack/react-form',
       '@tanstack/zod-form-adapter',
       'lucide-react',
-      'zod'
+      'zod',
     ],
   },
   build: {

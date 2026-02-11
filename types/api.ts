@@ -1,5 +1,4 @@
-
-import { GenerateContentResponse } from "@google/genai";
+import { GenerateContentResponse } from '@google/genai';
 
 export interface GeminiRequest {
   prompt: string;
@@ -25,4 +24,4 @@ export interface ApiError {
 }
 
 // Validation constraint: Ensure responses prioritize Myanmar language when requested
-export type MyanmarResponse = string; 
+export type MyanmarResponse = string;

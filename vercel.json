@@ -1,4 +1,3 @@
-
 {
   "buildCommand": "tsc && vite build",
   "installCommand": "npm install",

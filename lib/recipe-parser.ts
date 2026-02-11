@@ -1,9 +1,6 @@
+import { ParsedRecipe } from '../types/recipe';
 
-import { ParsedRecipe } from "../types/recipe";
-
-type ParseResult = 
-  | { success: true; data: ParsedRecipe }
-  | { success: false; error: string };
+type ParseResult = { success: true; data: ParsedRecipe } | { success: false; error: string };
 
 /**
  * Parses the raw response from Gemini into a structured ParsedRecipe object.
@@ -17,14 +14,14 @@ export const parseGeminiResponse = (raw: string): ParseResult => {
       const data = JSON.parse(jsonMatch[0]);
       // Ensure required fields exist
       if (data.title && data.ingredients) {
-        return { 
-          success: true, 
+        return {
+          success: true,
           data: {
             ...data,
             sections: data.sections || [
-              { name: "Instructions", content: data.instructions?.join('\n') || '' }
-            ]
-          } as ParsedRecipe 
+              { name: 'Instructions', content: data.instructions?.join('\n') || '' },
+            ],
+          } as ParsedRecipe,
         };
       }
     }
@@ -40,19 +37,37 @@ export const parseGeminiResponse = (raw: string): ParseResult => {
     ];
 
     const result: any = {};
-    sections.forEach(s => {
+    sections.forEach((s) => {
       const match = raw.match(s.regex);
       result[s.key] = match ? match[1].trim() : '';
     });
 
     // Special handling for lists
-    result.ingredients = Array.from(raw.matchAll(/(?:🥗|Ingredients:|ပါဝင်ပစ္စည်းများ:)\s*([\s\S]*?)(?=(?:📝|Instructions:|အဆင့်ဆင့်ချက်ပြုတ်ပုံ:)|$)/gi))
-      .map(m => m[1].split('\n').map(l => l.replace(/^[•\-*]\s*/, '').trim()).filter(Boolean))[0] || [];
+    result.ingredients =
+      Array.from(
+        raw.matchAll(
+          /(?:🥗|Ingredients:|ပါဝင်ပစ္စည်းများ:)\s*([\s\S]*?)(?=(?:📝|Instructions:|အဆင့်ဆင့်ချက်ပြုတ်ပုံ:)|$)/gi,
+        ),
+      ).map((m) =>
+        m[1]
+          .split('\n')
+          .map((l) => l.replace(/^[•\-*]\s*/, '').trim())
+          .filter(Boolean),
+      )[0] || [];
 
-    result.instructions = Array.from(raw.matchAll(/(?:📝|Instructions:|အဆင့်ဆင့်ချက်ပြုတ်ပုံ:)\s*([\s\S]*?)(?=(?:📊|Nutrition:|🍓|May's Tip:)|$)/gi))
-      .map(m => m[1].split('\n').map(l => l.replace(/^\d+\.\s*/, '').trim()).filter(Boolean))[0] || [];
+    result.instructions =
+      Array.from(
+        raw.matchAll(
+          /(?:📝|Instructions:|အဆင့်ဆင့်ချက်ပြုတ်ပုံ:)\s*([\s\S]*?)(?=(?:📊|Nutrition:|🍓|May's Tip:)|$)/gi,
+        ),
+      ).map((m) =>
+        m[1]
+          .split('\n')
+          .map((l) => l.replace(/^\d+\.\s*/, '').trim())
+          .filter(Boolean),
+      )[0] || [];
 
-    if (!result.title) throw new Error("Could not find recipe title");
+    if (!result.title) throw new Error('Could not find recipe title');
 
     return {
       success: true,
@@ -60,18 +75,19 @@ export const parseGeminiResponse = (raw: string): ParseResult => {
         ...result,
         servings: parseInt(result.servings) || 2,
         difficulty: 'Medium', // Default
-        sections: [
-          { name: "Instructions", content: result.instructions.join('\n') }
-        ],
+        sections: [{ name: 'Instructions', content: result.instructions.join('\n') }],
         nutrition: {
           calories: 'N/A',
           protein: 'N/A',
           carbs: 'N/A',
-          fat: 'N/A'
-        }
-      } as ParsedRecipe
+          fat: 'N/A',
+        },
+      } as ParsedRecipe,
     };
   } catch (error) {
-    return { success: false, error: error instanceof Error ? error.message : "Unknown parsing error" };
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : 'Unknown parsing error',
+    };
   }
 };

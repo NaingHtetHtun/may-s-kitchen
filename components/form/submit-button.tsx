@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Utensils } from 'lucide-react';
 import { cn } from '../../lib/utils';
@@ -14,18 +13,18 @@ export const SubmitButton: React.FC<SubmitButtonProps> = ({
   isLoading,
   disabled,
   onClick,
-  className
+  className,
 }) => {
   return (
     <button
       onClick={onClick}
       disabled={disabled || isLoading}
       className={cn(
-        "w-full py-4 rounded-2xl font-bold text-lg flex items-center justify-center gap-3 transition-all shadow-xl relative overflow-hidden group",
+        'w-full py-4 rounded-2xl font-bold text-lg flex items-center justify-center gap-3 transition-all shadow-xl relative overflow-hidden group',
         disabled || isLoading
-          ? "bg-gray-200 dark:bg-gray-800 text-gray-400 cursor-not-allowed"
-          : "bg-gradient-to-r from-[#e53935] to-[#d32f2f] text-white hover:scale-[1.01] active:scale-95 shadow-red-500/20 hover:shadow-red-500/40",
-        className
+          ? 'bg-slate-200 dark:bg-gray-800 text-slate-400 cursor-not-allowed'
+          : 'bg-gradient-to-r from-[#e53935] to-[#d32f2f] text-white hover:scale-[1.01] active:scale-95 shadow-red-500/20 hover:shadow-red-500/40',
+        className,
       )}
     >
       {isLoading ? (

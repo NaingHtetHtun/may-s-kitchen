@@ -1,9 +1,10 @@
-
 /**
  * Merges class names using clsx and tailwind-merge logic.
  * ESM shim for common utility used in shadcn/ui components.
  */
-export function cn(...inputs: (string | undefined | null | boolean | Record<string, boolean>)[]): string {
+export function cn(
+  ...inputs: (string | undefined | null | boolean | Record<string, boolean>)[]
+): string {
   const classes = inputs
     .filter(Boolean)
     .map((input) => {
@@ -16,7 +17,7 @@ export function cn(...inputs: (string | undefined | null | boolean | Record<stri
       return String(input);
     })
     .join(' ');
-  
+
   return classes;
 }
 

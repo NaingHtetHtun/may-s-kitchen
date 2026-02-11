@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Sparkles } from 'lucide-react';
 
@@ -8,7 +7,7 @@ interface TipsSectionProps {
 
 export const TipsSection: React.FC<TipsSectionProps> = ({ tip }) => {
   return (
-    <div className="relative overflow-hidden p-8 bg-[#fce4ec] dark:bg-pink-950/20 rounded-[2.5rem] border-2 border-[#e91e63]/10 transition-transform hover:scale-[1.01]">
+    <div className="relative overflow-hidden p-8 bg-slate-50 dark:bg-pink-950/20 rounded-[2.5rem] border-2 border-rose-200/60 transition-transform hover:scale-[1.01]">
       <div className="absolute top-0 right-0 p-4 opacity-5 pointer-events-none">
         <Sparkles size={120} className="text-[#e91e63]" />
       </div>
