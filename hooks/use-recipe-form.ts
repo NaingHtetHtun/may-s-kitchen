@@ -1,5 +1,4 @@
 import { useForm } from '@tanstack/react-form';
-import { zodValidator } from '@tanstack/zod-form-adapter';
 import { z } from 'zod';
 
 const schema = z.object({
@@ -19,9 +18,12 @@ export const useRecipeForm = ({ onSubmit, isLoading }: UseRecipeFormProps) => {
     defaultValues: {
       ingredients: '',
     },
-    validatorAdapter: zodValidator(),
     validators: {
-      onChange: schema,
+      onChange: ({ value }) => {
+        const result = schema.safeParse(value);
+        if (result.success) return undefined;
+        return result.error.issues[0]?.message ?? 'Invalid value';
+      },
     },
     onSubmit: async ({ value }) => {
       if (isLoading) return;

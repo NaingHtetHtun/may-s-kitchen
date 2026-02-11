@@ -3,7 +3,6 @@ import { fetchRecipe } from '../lib/gemini-api';
 import { generateRecipeImage } from '../services/ai';
 import { useHistory } from '../context/HistoryContext';
 import { useToast } from './use-toast';
-import { ParsedRecipe } from '../types/recipe';
 
 export const useRecipeGeneration = () => {
   const { dispatch } = useHistory();

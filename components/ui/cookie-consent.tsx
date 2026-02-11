@@ -1,16 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { Cookie, X } from 'lucide-react';
-import { cn } from '../../lib/utils';
 
 export const CookieConsent: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const consent = localStorage.getItem('mays_kitchen_cookie_consent');
+    let timer: ReturnType<typeof setTimeout> | null = null;
     if (!consent) {
-      const timer = setTimeout(() => setIsVisible(true), 1500);
-      return () => clearTimeout(timer);
+      timer = setTimeout(() => setIsVisible(true), 1500);
     }
+    return () => {
+      if (timer) clearTimeout(timer);
+    };
   }, []);
 
   const handleAccept = () => {

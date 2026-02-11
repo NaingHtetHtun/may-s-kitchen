@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Timer, Users, Volume2, Sparkles, ChefHat, History } from 'lucide-react';
+import { Timer, Users, Volume2, ChefHat, History } from 'lucide-react';
 import { speakText } from '../services/ai';
 import { RecipeForm } from '../components/form/recipe-form';
 import { LoadingSpinner } from '../components/ui/loading-spinner';
@@ -12,7 +12,6 @@ import { TipsSection } from '../components/recipe/tips-section';
 import { ActionBar } from '../components/recipe/action-bar';
 import { HistoryModal } from '../components/history/history-modal';
 import { useRecipeGeneration } from '../hooks/use-recipe-generation';
-import { useCopyRecipe } from '../hooks/use-copy-recipe';
 import { trackEvent } from '../lib/analytics';
 
 export const HomePage: React.FC = () => {
@@ -20,7 +19,6 @@ export const HomePage: React.FC = () => {
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
 
   const mutation = useRecipeGeneration();
-  const { copyRecipe } = useCopyRecipe();
 
   const handleGenerate = async (ingredients: string[]) => {
     const result = await mutation.mutateAsync(ingredients);

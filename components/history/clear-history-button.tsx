@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Trash2, AlertTriangle, X } from 'lucide-react';
+import { Trash2, AlertTriangle } from 'lucide-react';
 import { useHistory } from '../../hooks/use-history';
 import { trackEvent } from '../../lib/analytics';
 
