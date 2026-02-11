@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>May's Kitchen - AI Recipe Generator</title>
+    <script>
+      tailwind = {
+        config: {
+          darkMode: 'class'
+        }
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FAFAFA;
+            transition: background-color 500ms;
+        }
+        html.dark body {
+            background-color: #121212;
+        }
+        .brand-font {
+            font-family: 'Dancing Script', cursive;
+        }
+        @keyframes strawberry-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .float-animation {
+            animation: strawberry-float 3s ease-in-out infinite;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #E0E0E0;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #E33834;
+        }
+        /* Custom strawberry shape clip */
+        .strawberry-shape {
+            clip-path: path('M12,2C11.5,2,11,2.1,10.5,2.4C10.5,2.4,10.5,2.4,10.5,2.4C10.3,2.5,10.1,2.6,9.9,2.8C9.4,3.1,9,3.6,8.8,4.2C8.7,4.4,8.6,4.7,8.6,5C8.6,5.1,8.6,5.2,8.6,5.3C8.6,5.4,8.6,5.5,8.6,5.6C7.5,5.6,6.5,5.9,5.7,6.4C4,7.5,3,9.5,3,11.5C3,15.5,7,21,12,22C17,21,21,15.5,21,11.5C21,9.5,20,7.5,18.3,6.4C17.5,5.9,16.5,5.6,15.4,5.6C15.4,5.5,15.4,5.4,15.4,5.3C15.4,5.2,15.4,5.1,15.4,5C15.4,4.7,15.3,4.4,15.2,4.2C15,3.6,14.6,3.1,14.1,2.8C13.9,2.6,13.7,2.5,13.5,2.4C13.5,2.4,13.5,2.4,13.5,2.4C13,2.1,12.5,2,12,2Z');
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react-dom": "https://esm.sh/react-dom@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.40.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "@tanstack/react-query": "https://esm.sh/@tanstack/react-query@^5.62.0",
+    "@tanstack/react-form": "https://esm.sh/@tanstack/react-form@^0.32.0",
+    "zod": "https://esm.sh/zod@^3.23.8",
+    "clsx": "https://esm.sh/clsx@^2.1.1",
+    "tailwind-merge": "https://esm.sh/tailwind-merge@^2.3.0",
+    "@tanstack/zod-form-adapter": "https://esm.sh/@tanstack/zod-form-adapter@^0.42.1",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.4",
+    "vite": "https://esm.sh/vite@^7.3.1",
+    "path": "https://esm.sh/path@^0.12.7",
+    "vitest/": "https://esm.sh/vitest@^4.0.18/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

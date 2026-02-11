@@ -1,0 +1,7 @@
+{
+  "name": "Copy of May's Kitchen",
+  "description": "A high-end AI-powered recipe generator with a signature strawberry-red theme, offering personalized culinary inspiration and voice-guided cooking instructions.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

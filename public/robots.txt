@@ -1,0 +1,7 @@
+
+# May's Kitchen Robots.txt
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://mays-kitchen.vercel.app/sitemap.xml
